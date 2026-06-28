@@ -1,0 +1,527 @@
+@import "tailwindcss";
+
+@theme {
+  --font-dancing: 'Dancing Script', cursive;
+  --font-poppins: 'Poppins', sans-serif;
+  --color-pink-pastel: #FFB6C1;
+  --color-pink-light: #FFF0F5;
+  --color-purple-light: #E6E6FA;
+  --color-purple-soft: #DDA0DD;
+  --color-cream: #FFFDD0;
+  --color-rose: #FFE4E1;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+  background: #FFF0F5;
+}
+
+#root {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  min-height: 100dvh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ===== Glassmorphism ===== */
+.glass {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.glass-strong {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+/* Mobile: matikan blur, pakai background gelap supaya text putih terbaca */
+@media (max-width: 639px) {
+  .glass, .glass-strong {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(15, 10, 30, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* ===== Button Styles ===== */
+.btn-primary {
+  background: linear-gradient(135deg, #f472b6, #c084fc, #f472b6);
+  background-size: 200% 200%;
+  color: white;
+  border: none;
+  border-radius: 9999px;
+  padding: 0.75rem 2rem;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow:
+    0 4px 15px rgba(244, 114, 182, 0.4),
+    0 0 30px rgba(192, 132, 252, 0.2);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transition: left 0.5s ease;
+}
+
+.btn-primary:hover::before {
+  left: 100%;
+}
+
+.btn-primary:active {
+  transform: scale(0.96);
+  box-shadow:
+    0 2px 8px rgba(244, 114, 182, 0.3),
+    0 0 15px rgba(192, 132, 252, 0.15);
+}
+
+/* ===== Shadow Utilities ===== */
+.shadow-deep {
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.12),
+    0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* ===== Flip Card (MiniGame) ===== */
+.card-container {
+  perspective: 1000px;
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-inner.flipped {
+  transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 0.875rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-back {
+  transform: rotateY(180deg);
+}
+
+/* ===== Animated Gradient Background ===== */
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animated-gradient {
+  background: linear-gradient(-45deg, #FFB6C1, #DDA0DD, #E6E6FA, #f472b6, #c084fc);
+  background-size: 400% 400%;
+  animation: gradient-shift 8s ease infinite;
+}
+
+/* ===== Floating Hearts ===== */
+@keyframes float-up {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg) scale(1);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.7;
+  }
+  25% {
+    transform: translateY(-25vh) translateX(12px) rotate(15deg) scale(1.05);
+  }
+  50% {
+    transform: translateY(-50vh) translateX(-12px) rotate(-10deg) scale(0.95);
+  }
+  75% {
+    transform: translateY(-75vh) translateX(8px) rotate(12deg) scale(1.02);
+  }
+  100% {
+    transform: translateY(-105vh) translateX(-5px) rotate(0deg) scale(1);
+    opacity: 0;
+  }
+}
+
+.floating-heart {
+  position: absolute;
+  animation: float-up linear infinite;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 0 3px rgba(255, 182, 193, 0.5));
+}
+
+/* ===== Falling Heart (CSS only — RevealPage) ===== */
+@keyframes falling-heart {
+  0% {
+    transform: translateY(-20px) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) translateX(var(--drift, 0px)) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.falling-heart {
+  position: absolute;
+  top: -20px;
+  pointer-events: none;
+  user-select: none;
+  animation: falling-heart linear forwards;
+  animation-duration: 3s;
+  filter: drop-shadow(0 0 3px rgba(255, 182, 193, 0.5));
+}
+
+/* ===== Pulse Glow ===== */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow:
+      0 0 15px rgba(244, 114, 182, 0.4),
+      0 0 30px rgba(244, 114, 182, 0.2);
+  }
+  50% {
+    box-shadow:
+      0 0 25px rgba(244, 114, 182, 0.6),
+      0 0 50px rgba(244, 114, 182, 0.3);
+  }
+}
+
+.pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* ===== Typewriter Cursor ===== */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.typewriter-cursor::after {
+  content: '';
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  background: linear-gradient(to bottom, #f472b6, #c084fc);
+  border-radius: 2px;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  animation: blink 0.8s step-end infinite;
+}
+
+/* ===== Star Twinkle ===== */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+.star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle ease-in-out infinite;
+  box-shadow: 0 0 4px rgba(255, 255, 255, 0.6);
+}
+
+/* ===== Sparkle Ring ===== */
+@keyframes sparkle-ring {
+  0% { transform: scale(0.8); opacity: 1; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+.sparkle-ring {
+  position: absolute;
+  inset: -4px;
+  border: 2px solid rgba(255, 215, 0, 0.6);
+  border-radius: inherit;
+  animation: sparkle-ring 0.6s ease-out forwards;
+  pointer-events: none;
+}
+
+/* ===== Gradient Text ===== */
+.gradient-text {
+  background: linear-gradient(135deg, #f472b6, #ec4899, #c084fc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ===== Photo Frame (untuk Gift3 + Reveal) ===== */
+.book-photo-frame {
+  background: white;
+  padding: 6px;
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.15),
+    0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* ===== Slide Up Fade ===== */
+@keyframes slide-up-fade {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slide-up-fade 0.6s ease-out forwards;
+}
+
+/* ===== Click Sparkle Burst ===== */
+@keyframes sparkle-burst {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--tx), var(--ty)) scale(0);
+    opacity: 0;
+  }
+}
+
+.sparkle-particle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  animation: sparkle-burst 0.6s ease-out forwards;
+}
+
+/* ===== Mouse Trail Heart ===== */
+@keyframes trail-fade {
+  0% {
+    transform: translate(-50%, -50%) scale(1) translateY(0);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(0.3) translateY(-30px);
+    opacity: 0;
+  }
+}
+
+.cursor-heart {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9998;
+  animation: trail-fade 1s ease-out forwards;
+}
+
+/* ===== Non-selectable Emoji ===== */
+.no-select {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* ===== Progress Bar ===== */
+.progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #f472b6, #c084fc, #f472b6);
+  background-size: 200% 100%;
+  animation: gradient-shift 3s ease infinite;
+  z-index: 100;
+  transition: width 0.5s ease-out;
+  box-shadow: 0 0 8px rgba(244, 114, 182, 0.5);
+}
+
+/* ===== Floating Decorative Emoji (CSS only) ===== */
+@keyframes float-deco {
+  0%, 100% {
+    transform: translateY(0px) rotate(-5deg);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translateY(-8px) rotate(5deg);
+    opacity: 0.7;
+  }
+}
+
+.floating-deco {
+  animation: float-deco 4s ease-in-out infinite;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ===== Floating Deco Slow ===== */
+@keyframes float-deco-slow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.floating-deco-slow {
+  animation: float-deco-slow 1.5s ease-in-out infinite;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ===== Float Animation (Gift boxes) ===== */
+@keyframes float-gentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float {
+  animation: float-gentle 3s ease-in-out infinite;
+}
+
+/* ===== Fade In Scale ===== */
+@keyframes fade-in-scale {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in-scale {
+  animation: fade-in-scale 0.8s ease-out forwards;
+}
+
+/* ===== Fade In Up ===== */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.6s ease-out forwards;
+}
+
+/* ===== Fade In ===== */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.5s ease-out forwards;
+}
+
+/* ===== Shake (Gift 1) ===== */
+@keyframes shake {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(-5deg); }
+  40% { transform: rotate(5deg); }
+  60% { transform: rotate(-5deg); }
+  80% { transform: rotate(5deg); }
+}
+
+.animate-shake {
+  animation: shake 0.5s ease-in-out;
+}
+
+/* ===== Gift Explode (Gift 2 & Reveal) ===== */
+@keyframes gift-explode {
+  0% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.3) rotate(10deg);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(0) rotate(-15deg);
+    opacity: 0;
+  }
+}
+
+.animate-gift-explode {
+  animation: gift-explode 0.5s ease-in forwards;
+}
+
+/* ===== Dots Pattern ===== */
+.dots-pattern {
+  background-image: radial-gradient(circle, rgba(255, 182, 193, 0.3) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* ===== Polaroid Card (RevealPage) ===== */
+.polaroid-card {
+  background: white;
+  padding: 8px;
+  border-radius: 4px;
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.12),
+    0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* ===== Photo Enter Animation ===== */
+@keyframes photo-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-photo-enter {
+  animation: photo-enter 0.6s ease-out forwards;
+}
